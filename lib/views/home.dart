@@ -17,7 +17,7 @@ class HomeScreen extends StatefulWidget {
 
 class _HomeScreenState extends State<HomeScreen> {
   AgeFilter _selectedAgeFilter = AgeFilter.all;
-  bool _isFilteringByAge = false;
+  //bool _isFilteringByAge = false;
   String _searchQuery = '';
 
   List<UserModel> _filterByName() {
@@ -178,7 +178,7 @@ class _HomeScreenState extends State<HomeScreen> {
             onSearchChanged: (query) {
               setState(() {
                 _searchQuery = query;
-                _isFilteringByAge = false;
+                //_isFilteringByAge = false;
               });
             },
           ),
@@ -217,7 +217,7 @@ class _HomeScreenState extends State<HomeScreen> {
     debugPrint('Chosen filter: $chosenFilter');
     setState(() {
       _selectedAgeFilter = chosenFilter;
-      _isFilteringByAge = true;
+      //_isFilteringByAge = true;
     });
   }
 }

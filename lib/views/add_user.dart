@@ -116,11 +116,11 @@ class _AddUserScreenState extends State<AddUserScreen> {
     );
   }
 
-  void _handleImageTap(BuildContext context) async {
-    final pickedFile = await showImageSourceDialog(context);
-    if (pickedFile != null) {
-      // Handle the selected image file here
-      print('Selected image path: ${pickedFile.path}');
-    }
-  }
+  // void _handleImageTap(BuildContext context) async {
+  //   final pickedFile = await showImageSourceDialog(context);
+  //   if (pickedFile != null) {
+  //     // Handle the selected image file here
+  //     print('Selected image path: ${pickedFile.path}');
+  //   }
+  // }
 }
