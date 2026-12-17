@@ -1,22 +1,31 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:total_x/core/constants/spacing_constants.dart';
 import 'package:total_x/views/widgets/button_small.dart';
+import 'package:total_x/views/widgets/profile_image.dart';
 import 'package:total_x/views/widgets/text.dart';
 import 'package:total_x/views/widgets/text_field.dart';
 
-class AddUserScreen extends StatelessWidget {
+class AddUserScreen extends StatefulWidget {
   const AddUserScreen({super.key});
 
+  @override
+  State<AddUserScreen> createState() => _AddUserScreenState();
+}
+
+class _AddUserScreenState extends State<AddUserScreen> {
+  File? selectedImage;
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
         title: customText(
-          text: 'Add a NewUser',
+          text: 'Add a New User',
           fontSize: 13,
           fontWeight: FontWeight.w600,
           color: Color(0xFF000000),
-          ),
+        ),
       ),
       body: Padding(
         padding: const EdgeInsets.all(20.0),
@@ -27,10 +36,31 @@ class AddUserScreen extends StatelessWidget {
               children: [
                 kHeight24,
                 Center(
-                  child: Image(
-                    image: AssetImage('assets/images/userIcon.png'),
-                    width: 120,
-                    height: 120,
+                  child: GestureDetector(
+                    onTap: () async {
+                      final pickedFile = await showImageSourceDialog(context);
+
+                      if (pickedFile != null) {
+                        setState(() {
+                          selectedImage = File(pickedFile.path);
+                        });
+                      }
+                    },
+                    child: ClipOval(
+                      child: selectedImage != null
+                          ? Image.file(
+                              selectedImage!,
+                              width: 120,
+                              height: 120,
+                              fit: BoxFit.cover,
+                            )
+                          : Image.asset(
+                              'assets/images/userIcon.png',
+                              width: 120,
+                              height: 120,
+                              fit: BoxFit.cover,
+                            ),
+                    ),
                   ),
                 ),
                 kHeight24,
@@ -67,18 +97,15 @@ class AddUserScreen extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.end,
                   children: [
-
                     buttonSmall(
-                      buttonText: 'CANCEL', 
-                      color: Color(0xFFCCCCCC),
-                      buttonPressed: (){}
-                    ),
+                        buttonText: 'CANCEL',
+                        color: Color(0xFFCCCCCC),
+                        buttonPressed: () {}),
                     kWidth8,
                     buttonSmall(
-                      buttonText: 'SAVE', 
-                      color: Color(0xFF1782FF),
-                      buttonPressed: (){}
-                    ),
+                        buttonText: 'SAVE',
+                        color: Color(0xFF1782FF),
+                        buttonPressed: () {}),
                   ],
                 )
               ],
@@ -87,5 +114,13 @@ class AddUserScreen extends StatelessWidget {
         ),
       ),
     );
+  }
+
+  void _handleImageTap(BuildContext context) async {
+    final pickedFile = await showImageSourceDialog(context);
+    if (pickedFile != null) {
+      // Handle the selected image file here
+      print('Selected image path: ${pickedFile.path}');
+    }
   }
 }
